@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paws &amp; Plates — Indie Street Dog Feeding (Starting ₹20)</title>
+  <style>
+    :root {
+      --bg: #fbf8f3;
+      --surface: #ffffff;
+      --surface-soft: #f4efe6;
+      --ink: #1e1b18;
+      --muted: #655d54;
+      --accent: #c85a32;
+      --accent-dark: #9f411f;
+      --accent-soft: #fdece5;
+      --leaf: #2d6a4f;
+      --leaf-soft: #e6f3ec;
+      --border: #e6ddd0;
+      --shadow: 0 10px 30px rgba(30, 27, 24, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    a { color: inherit; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(251, 248, 243, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      text-decoration: none;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 0.94rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .nav-links a { text-decoration: none; font-weight: 600; }
+    .nav-links a:hover { color: var(--accent); }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 44px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--leaf-soft);
+      color: var(--leaf);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-secondary { background: var(--surface-soft); color: var(--ink); border: 1px solid var(--border); }
+    .btn-leaf { background: var(--leaf); color: #fff; }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .stat strong { display: block; font-size: 1.25rem; color: var(--accent-dark); }
+    .stat span { font-size: 0.82rem; color: var(--muted); }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 310px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-card-caption {
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    section { margin-top: 52px; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    h2 { margin: 0; font-size: 1.65rem; letter-spacing: -0.015em; }
+    .sub { margin: 4px 0 0; color: var(--muted); font-size: 0.96rem; }
+
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .builder-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .meals-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .meal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 16px rgba(30, 27, 24, 0.04);
+    }
+
+    .meal-card img {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      background: var(--surface-soft);
+    }
+
+    .meal-body { padding: 15px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .meal-top { display: flex; justify-content: space-between; gap: 8px; align-items: start; }
+    .meal-title { font-weight: 800; font-size: 1.04rem; margin: 0; }
+    .price-tag {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      white-space: nowrap;
+    }
+
+    .meal-desc { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+    .qty-row {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .qty-ctrl { display: inline-flex; align-items: center; gap: 8px; }
+    .qty-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .qty-input {
+      width: 56px;
+      text-align: center;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 4px;
+      font-weight: 700;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 84px;
+    }
+
+    .panel h3 { margin: 0 0 12px; font-size: 1.2rem; }
+    .cart-items { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.92rem;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.86rem; font-weight: 700; margin-bottom: 5px; }
+    .field input, .field textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font: inherit;
+      background: #fff;
+    }
+
+    .tip-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tip-pill {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tip-pill.active { background: var(--leaf); color: #fff; border-color: var(--leaf); }
+
+    .photo-preview {
+      width: 72px;
+      height: 72px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      display: none;
+      margin-top: 8px;
+    }
+
+    .totals {
+      background: var(--surface-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 12px 0 14px;
+      font-size: 0.94rem;
+    }
+    .totals div { display: flex; justify-content: space-between; margin: 4px 0; }
+    .totals .grand { font-weight: 800; font-size: 1.08rem; color: var(--accent-dark); border-top: 1px solid var(--border); padding-top: 8px; margin-top: 8px; }
+
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .proof-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .proof-card img { width: 100%; height: 170px; object-fit: cover; display: block; }
+    .proof-body { padding: 14px; font-size: 0.92rem; }
+    .proof-meta { color: var(--muted); font-size: 0.82rem; margin-bottom: 6px; }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+    }
+    summary { font-weight: 700; cursor: pointer; }
+    details p { margin: 8px 0 0; color: var(--muted); font-size: 0.93rem; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 17, 15, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 20px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    .qr-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      margin: 12px 0;
+    }
+
+    .qr-box img {
+      width: 210px;
+      height: 210px;
+      border-radius: 12px;
+      background: #fff;
+      padding: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .receipt-box {
+      border: 2px dashed var(--leaf);
+      background: var(--leaf-soft);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 12px;
+      display: none;
+    }
+
+    .note-banner {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .hero, .builder-grid, .proof-grid, .info-grid { grid-template-columns: 1fr; }
+      .panel { position: static; }
+    }
+
+    @media (max-width: 560px) {
+      .meals-grid { grid-template-columns: 1fr; }
+      .hero-stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#top">
+        <span class="brand-badge">🐾</span>
+        <span>Paws &amp; Plates</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#builder">Feed 1+ Dog</a>
+        <a href="#proof">Proof of Feed</a>
+        <a href="#economics">Unit Costs</a>
+        <a href="#faq">Safety FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <section class="hero">
+      <div>
+        <div class="pill">₹20 Minimum · Indie Street Dogs Only</div>
+        <h1>Feed even one street dog today. No ₹1,000 wall.</h1>
+        <p>
+          Pick exact warm bowls or care boosters for Indian Pariah (Indie) street dogs—starting at <strong>1 dog</strong>.
+          Add a sweet note and optional photo; we share feeding photos/videos on the Proof of Feed wall after each round.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#builder">Build Your Feeding</a>
+          <button class="btn btn-secondary" type="button" onclick="openCheckout()">Open UPI QR Checkout</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <strong id="stat-dogs">148</strong>
+            <span>Indie dogs fed</span>
+          </div>
+          <div class="stat">
+            <strong>₹20</strong>
+            <span>Smallest booking</span>
+          </div>
+          <div class="stat">
+            <strong>100%</strong>
+            <span>Dog-focused rounds</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Indian_pariah_dog.jpg/960px-Indian_pariah_dog.jpg"
+          alt="Indian Pariah Indie street dog outdoors"
+          onerror="this.onerror=null;this.src='https://placehold.co/960x540/f4efe6/1e1b18?text=Indie+Street+Dog';"
+        />
+        <div class="hero-card-caption">
+          <span><strong>Indie / Pariah Focus:</strong> Erect ears, resilient coats, neighborhood lanes.</span>
+          <span>Live UPI</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="builder">
+      <div class="section-head">
+        <div>
+          <h2>Choose Meals &amp; Care Boosters</h2>
+          <p class="sub">Set any count starting from 0 or 1. Every rupee goes to vet-safe street dog feeding.</p>
+        </div>
+        <div class="filters">
+          <button class="chip active" type="button" data-filter="all" onclick="setFilter('all', this)">All</button>
+          <button class="chip" type="button" data-filter="bowls" onclick="setFilter('bowls', this)">Warm Bowls</button>
+          <button class="chip" type="button" data-filter="care" onclick="setFilter('care', this)">Snacks &amp; Care</button>
+        </div>
+      </div>
+
+      <div class="builder-grid">
+        <div class="meals-grid" id="meals-grid"></div>
+
+        <aside class="panel">
+          <h3>Your Feeding Basket</h3>
+          <div class="cart-items" id="cart-items"></div>
+
+          <div class="field">
+            <label for="donor-name">Your Name (for receipt &amp; wall)</label>
+            <input id="donor-name" type="text" placeholder="e.g., Anwesha" />
+          </div>
+
+          <div class="field">
+            <label for="donor-note">Sweet Note for the Dogs / Volunteers</label>
+            <textarea id="donor-note" rows="2" placeholder="Stay safe in the lanes, little buddies!"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="donor-photo">Optional Photo (shown on your receipt)</label>
+            <input id="donor-photo" type="file" accept="image/*" onchange="handlePhotoUpload(event)" />
+            <img id="photo-preview" class="photo-preview" alt="Uploaded preview" />
+          </div>
+
+          <div class="field">
+            <label>Optional Volunteer Fuel / Bowl Tip</label>
+            <div class="tip-pills">
+              <button class="tip-pill active" type="button" onclick="setTip(0, this)">₹0</button>
+              <button class="tip-pill" type="button" onclick="setTip(20, this)">₹20</button>
+              <button class="tip-pill" type="button" onclick="setTip(50, this)">₹50</button>
+              <button class="tip-pill" type="button" onclick="setTip(100, this)">₹100</button>
+            </div>
+          </div>
+
+          <div class="totals">
+            <div><span>Dogs covered</span><strong id="total-dogs">1</strong></div>
+            <div><span>Meals subtotal</span><span id="subtotal-inr">₹25</span></div>
+            <div><span>Volunteer tip</span><span id="tip-inr">₹0</span></div>
+            <div class="grand"><span>Total UPI Amount</span><span id="grand-inr">₹25</span></div>
+          </div>
+
+          <button class="btn btn-primary" style="width: 100%;" type="button" onclick="openCheckout()">
+            Generate UPI QR &amp; Confirm
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <section id="proof">
+      <div class="section-head">
+        <div>
+          <h2>Proof of Feed Wall</h2>
+          <p class="sub">Recent neighborhood rounds—plus your booking gets added after WhatsApp confirmation.</p>
+        </div>
+      </div>
+      <div class="proof-grid" id="proof-grid"></div>
+    </section>
+
+    <section id="economics">
+      <div class="section-head">
+        <div>
+          <h2>Open-Book Unit Economics</h2>
+          <p class="sub">Simple per-dog costs so donors know how small amounts stretch.</p>
+        </div>
+      </div>
+      <div class="info-grid">
+        <div class="card">
+          <h3>Where ₹25 Curd Rice &amp; Egg Goes</h3>
+          <p class="sub">Plain broken/short-grain rice, fresh curd, one boiled egg (no spices, onion, garlic, or salt), and stainless/terracotta bowl rinsing.</p>
+        </div>
+        <div class="card">
+          <h3>Community Pilot Transparency</h3>
+          <p class="sub">Start with friends and local lanes first. Publish weekly receipts and feeding clips before scaling public appeals.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="section-head">
+        <div>
+          <h2>Vet-Safe Feeding FAQ</h2>
+        </div>
+      </div>
+      <details>
+        <summary>Why no bones, spices, grapes, or chocolate?</summary>
+        <p>Cooked poultry bones can splinter, masalas irritate stomachs, and grapes/chocolate/xylitol are toxic to dogs.</p>
+      </details>
+      <details>
+        <summary>Do street dogs recognize my uploaded photo?</summary>
+        <p>Dogs rely mostly on scent and voice, so your photo is used on your Kindness Receipt and volunteer log while feeding photos/videos are the real proof.</p>
+      </details>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="checkout-modal" aria-hidden="true">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+        <h3 style="margin:0;">UPI QR Checkout</h3>
+        <button class="btn btn-secondary" type="button" onclick="closeCheckout()">Close</button>
+      </div>
+
+      <div class="note-banner" style="margin-top:12px;">
+        <strong>Organizer Setup:</strong> Replace the placeholder UPI ID and WhatsApp number below before sharing publicly.
+      </div>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+        <button class="btn btn-secondary" type="button" onclick="toggleConfig()">⚙️ Organizer Setup</button>
+        <button class="btn btn-secondary" type="button" onclick="copyUpiId()">Copy UPI ID</button>
+      </div>
+
+      <div id="config-box" style="display:none; background:var(--surface-soft); padding:12px; border-radius:12px; margin-bottom:12px;">
+        <div class="field">
+          <label for="cfg-upi">UPI ID</label>
+          <input id="cfg-upi" type="text" />
+        </div>
+        <div class="field">
+          <label for="cfg-payee">Payee Name</label>
+          <input id="cfg-payee" type="text" />
+        </div>
+        <div class="field">
+          <label for="cfg-wa">WhatsApp Number (with country code, no +)</label>
+          <input id="cfg-wa" type="text" placeholder="919876543210" />
+        </div>
+        <button class="btn btn-leaf" type="button" onclick="saveConfig()">Save Config in Browser</button>
+      </div>
+
+      <div class="qr-box">
+        <div style="font-weight:800; margin-bottom:6px;">Scan to Pay <span id="qr-amount">₹25</span></div>
+        <img id="qr-img" alt="Dynamic UPI QR Code" />
+        <div style="font-size:0.84rem; color:var(--muted); margin-top:8px;" id="qr-upi-label"></div>
+        <div style="margin-top:10px;">
+          <a class="btn btn-secondary" id="upi-deep-link" href="#">Open UPI App</a>
+        </div>
+      </div>
+
+      <button class="btn btn-leaf" style="width:100%;" type="button" onclick="confirmOnWhatsApp()">
+        Paid! Send Confirmation on WhatsApp
+      </button>
+
+      <div class="receipt-box" id="receipt-box">
+        <div style="font-weight:800; color:var(--leaf); margin-bottom:6px;">Kindness Receipt Generated</div>
+        <div id="receipt-text" style="font-size:0.9rem;"></div>
+        <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" type="button" onclick="downloadReceipt()">Download Receipt (.txt)</button>
+          <button class="btn btn-secondary" type="button" onclick="postToProofWall()">Add to Proof Wall</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_ORGANIZER_CONFIG = {
+      upiId: "pawsandplates@upi",
+      payeeName: "Paws and Plates Pilot",
+      whatsappNumber: "919000000000"
+    };
+
+    const MEALS = [
+      {
+        id: "curd-rice-egg",
+        name: "Curd Rice & Boiled Egg Bowl",
+        category: "bowls",
+        price: 25,
+        dogsPerUnit: 1,
+        desc: "Cooling curd rice with one plain boiled egg—gentle on street dog stomachs.",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Indian_pariah_dog.jpg/640px-Indian_pariah_dog.jpg"
+      },
+      {
+        id: "haldi-chicken-rice",
+        name: "Chicken & Turmeric Rice Meal",
+        category: "bowls",
+        price: 45,
+        dogsPerUnit: 1,
+        desc: "Shredded boneless chicken, soft rice, and a pinch of haldi—zero masala.",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Indian_Pariah_Dog_in_India.jpg/640px-Indian_Pariah_Dog_in_India.jpg"
+      },
+      {
+        id: "biscuits-care",
+        name: "Vet-Approved Biscuits & Water",
+        category: "care",
+        price: 20,
+        dogsPerUnit: 1,
+        desc: "Quick evening snack plus clean drinking water refill in warm lanes.",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Indian_pariah_dog_puppy.jpg/640px-Indian_pariah_dog_puppy.jpg"
+      },
+      {
+        id: "deworm-booster",
+        name: "Deworming & Nutrition Booster",
+        category: "care",
+        price: 60,
+        dogsPerUnit: 1,
+        desc: "Supports seasonal parasite care and recovery meals for thin Indie pups.",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Indian_pariah_dog.jpg/640px-Indian_pariah_dog.jpg"
+      }
+    ];
+
+    const PROOF_ITEMS = [
+      {
+        title: "Lane 4 Evening Bowls",
+        meta: "12 Indie dogs · Curd Rice & Egg",
+        note: "“Quiet, happy tails after sunset.” — Riya",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Indian_Pariah_Dog_in_India.jpg/640px-Indian_pariah_dog.jpg"
+      },
+      {
+        title: "Corner Shade Pups",
+        meta: "5 pups · Biscuits & Water",
+        note: "“Every small bowl counts.” — Arindam",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Indian_pariah_dog_puppy.jpg/640px-Indian_pariah_dog_puppy.jpg"
+      },
+      {
+        title: "Market Gate Round",
+        meta: "9 dogs · Chicken & Turmeric Rice",
+        note: "“Warm meals for our regulars.” — Meera",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Indian_pariah_dog.jpg/640px-Indian_pariah_dog.jpg"
+      }
+    ];
+
+    let state = {
+      filter: "all",
+      quantities: { "curd-rice-egg": 1, "haldi-chicken-rice": 0, "biscuits-care": 0, "deworm-booster": 0 },
+      tip: 0,
+      photoDataUrl: "",
+      lastReceipt: null,
+      config: loadConfig()
+    };
+
+    function loadConfig() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("paws_plates_config") || "null");
+        return { ...DEFAULT_ORGANIZER_CONFIG, ...(saved || {}) };
+      } catch {
+        return { ...DEFAULT_ORGANIZER_CONFIG };
+      }
+    }
+
+    function setFilter(filter, el) {
+      state.filter = filter;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      if (el) el.classList.add("active");
+      renderMeals();
+    }
+
+    function setQty(id, value) {
+      const n = Math.max(0, Math.min(999, parseInt(value, 10) || 0));
+      state.quantities[id] = n;
+      renderMeals();
+      renderCart();
+    }
+
+    function stepQty(id, delta) {
+      setQty(id, (state.quantities[id] || 0) + delta);
+    }
+
+    function setTip(amount, el) {
+      state.tip = amount;
+      document.querySelectorAll(".tip-pill").forEach(p => p.classList.remove("active"));
+      if (el) el.classList.add("active");
+      renderCart();
+    }
+
+    function handlePhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.photoDataUrl = reader.result;
+        const img = document.getElementById("photo-preview");
+        img.src = state.photoDataUrl;
+        img.style.display = "block";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function getTotals() {
+      let subtotal = 0;
+      let dogs = 0;
+      const lines = [];
+      for (const m of MEALS) {
+        const q = state.quantities[m.id] || 0;
+        if (q > 0) {
+          const lineTotal = q * m.price;
+          subtotal += lineTotal;
+          dogs += q * m.dogsPerUnit;
+          lines.push(`${q}x ${m.name} (₹${lineTotal})`);
+        }
+      }
+      return { subtotal, dogs, tip: state.tip, grand: subtotal + state.tip, lines };
+    }
+
+    function renderMeals() {
+      const grid = document.getElementById("meals-grid");
+      const items = MEALS.filter(m => state.filter === "all" || m.category === state.filter);
+      grid.innerHTML = items.map(m => {
+        const q = state.quantities[m.id] || 0;
+        return `
+          <article class="meal-card">
+            <img src="${m.img}" alt="${m.name}" onerror="this.onerror=null;this.src='https://placehold.co/640x360/f4efe6/1e1b18?text=Indie+Dog+Meal';" />
+            <div class="meal-body">
+              <div class="meal-top">
+                <h3 class="meal-title">${m.name}</h3>
+                <span class="price-tag">₹${m.price} / dog</span>
+              </div>
+              <p class="meal-desc">${m.desc}</p>
+              <div class="qty-row">
+                <span style="font-size:0.84rem;color:var(--muted);">Min 1 if selected</span>
+                <div class="qty-ctrl">
+                  <button class="qty-btn" type="button" onclick="stepQty('${m.id}', -1)">-</button>
+                  <input class="qty-input" type="number" min="0" value="${q}" onchange="setQty('${m.id}', this.value)" />
+                  <button class="qty-btn" type="button" onclick="stepQty('${m.id}', 1)">+</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderCart() {
+      const { subtotal, dogs, tip, grand, lines } = getTotals();
+      const cartEl = document.getElementById("cart-items");
+      if (!lines.length) {
+        cartEl.innerHTML = `<div style="color:var(--muted);font-size:0.9rem;">No dog meals selected yet. Add at least 1 above.</div>`;
+      } else {
+        cartEl.innerHTML = MEALS.filter(m => state.quantities[m.id] > 0).map(m => {
+          const q = state.quantities[m.id];
+          return `<div class="cart-item"><span>${q} × ${m.name}</span><strong>₹${q * m.price}</strong></div>`;
+        }).join("");
+      }
+      document.getElementById("total-dogs").textContent = String(dogs);
+      document.getElementById("subtotal-inr").textContent = `₹${subtotal}`;
+      document.getElementById("tip-inr").textContent = `₹${tip}`;
+      document.getElementById("grand-inr").textContent = `₹${grand}`;
+    }
+
+    function renderProof() {
+      const grid = document.getElementById("proof-grid");
+      grid.innerHTML = PROOF_ITEMS.map(p => `
+        <article class="proof-card">
+          <img src="${p.img}" alt="${p.title}" onerror="this.onerror=null;this.src='https://placehold.co/640x360/f4efe6/1e1b18?text=Proof+of+Feed';" />
+          <div class="proof-body">
+            <div class="proof-meta">${p.meta}</div>
+            <strong>${p.title}</strong>
+            <p style="margin:6px 0 0;color:var(--muted);">${p.note}</p>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openCheckout() {
+      const { grand } = getTotals();
+      if (grand <= 0) {
+        alert("Please select at least 1 dog meal (starting ₹20) before opening UPI checkout.");
+        return;
+      }
+      const cfg = state.config;
+      const note = encodeURIComponent("Paws and Plates Dog Feeding");
+      const upiUrl = `upi://pay?pa=${encodeURIComponent(cfg.upiId)}&pn=${encodeURIComponent(cfg.payeeName)}&am=${grand}&cu=INR&tn=${note}`;
+      document.getElementById("qr-amount").textContent = `₹${grand}`;
+      document.getElementById("qr-upi-label").textContent = `UPI ID: ${cfg.upiId} · Payee: ${cfg.payeeName}`;
+      document.getElementById("upi-deep-link").href = upiUrl;
+      document.getElementById("qr-img").src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(upiUrl)}`;
+
+      document.getElementById("cfg-upi").value = cfg.upiId;
+      document.getElementById("cfg-payee").value = cfg.payeeName;
+      document.getElementById("cfg-wa").value = cfg.whatsappNumber;
+
+      document.getElementById("checkout-modal").classList.add("open");
+    }
+
+    function closeCheckout() {
+      document.getElementById("checkout-modal").classList.remove("open");
+    }
+
+    function toggleConfig() {
+      const box = document.getElementById("config-box");
+      box.style.display = box.style.display === "none" ? "block" : "none";
+    }
+
+    function saveConfig() {
+      state.config = {
+        upiId: document.getElementById("cfg-upi").value.trim() || DEFAULT_ORGANIZER_CONFIG.upiId,
+        payeeName: document.getElementById("cfg-payee").value.trim() || DEFAULT_ORGANIZER_CONFIG.payeeName,
+        whatsappNumber: (document.getElementById("cfg-wa").value || "").replace(/\D/g, "") || DEFAULT_ORGANIZER_CONFIG.whatsappNumber
+      };
+      localStorage.setItem("paws_plates_config", JSON.stringify(state.config));
+      openCheckout();
+      alert("Saved UPI & WhatsApp settings in this browser.");
+    }
+
+    function copyUpiId() {
+      navigator.clipboard?.writeText(state.config.upiId);
+      alert(`Copied UPI ID: ${state.config.upiId}`);
+    }
+
+    function confirmOnWhatsApp() {
+      const { dogs, grand, lines } = getTotals();
+      const donor = (document.getElementById("donor-name").value || "Kind Friend").trim();
+      const note = (document.getElementById("donor-note").value || "Sending love to the street dogs").trim();
+      const receiptId = "PP-" + Math.random().toString(36).slice(2, 7).toUpperCase();
+      const photoStatus = state.photoDataUrl ? "Photo attached in browser" : "No photo";
+
+      const message = [
+        `Paws & Plates Feeding Confirmation (${receiptId})`,
+        `Donor: ${donor}`,
+        `Dogs covered: ${dogs}`,
+        `Items: ${lines.join(", ")}`,
+        `Total: ₹${grand}`,
+        `Note: "${note}"`,
+        `Photo: ${photoStatus}`
+      ].join("\n");
+
+      state.lastReceipt = { receiptId, donor, dogs, grand, note, lines };
+      document.getElementById("receipt-text").innerHTML = `
+        <strong>ID:</strong> ${receiptId}<br />
+        <strong>Donor:</strong> ${donor} · <strong>Dogs:</strong> ${dogs} · <strong>Total:</strong> ₹${grand}<br />
+        <strong>Note:</strong> "${note}"
+      `;
+      document.getElementById("receipt-box").style.display = "block";
+
+      const waUrl = `https://wa.me/${state.config.whatsappNumber}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+    }
+
+    function downloadReceipt() {
+      const r = state.lastReceipt;
+      if (!r) return;
+      const content = [
+        "PAWS & PLATES — KINDNESS RECEIPT",
+        `Receipt ID: ${r.receiptId}`,
+        `Donor: ${r.donor}`,
+        `Dogs Covered: ${r.dogs}`,
+        `Items: ${r.lines.join(", ")}`,
+        `Total Paid: ₹${r.grand}`,
+        `Note: ${r.note}`
+      ].join("\n");
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${r.receiptId}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function postToProofWall() {
+      const r = state.lastReceipt;
+      if (!r) return;
+      PROOF_ITEMS.unshift({
+        title: `New Booking (${r.receiptId})`,
+        meta: `${r.dogs} Indie dog(s) · ₹${r.grand}`,
+        note: `“${r.note}” — ${r.donor}`,
+        img: state.photoDataUrl || "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Indian_pariah_dog.jpg/640px-Indian_pariah_dog.jpg"
+      });
+      const statEl = document.getElementById("stat-dogs");
+      statEl.textContent = String((parseInt(statEl.textContent, 10) || 0) + r.dogs);
+      renderProof();
+      closeCheckout();
+    }
+
+    renderMeals();
+    renderCart();
+    renderProof();
+  </script>
+</body>
+</html>
